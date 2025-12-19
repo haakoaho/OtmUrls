@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Forms Links</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Forms</h1>
+    <p class="intro">Open the forms below — an alternative to QR codes.</p>
+    <div id="links" class="links" role="list" aria-label="Forms list">Loading…</div>
+  </div>
+
+  <script>
+    fetch('urls.json')
+      .then(r => {
+        if (!r.ok) throw new Error('Network response was not ok');
+        return r.json();
+      })
+      .then(data => {
+        const container = document.getElementById('links');
+        container.innerHTML = '';
+        data.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'link-card';
+          card.setAttribute('role', 'listitem');
+
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.textContent = item.title;
+
+          card.appendChild(a);
+          container.appendChild(card);
+        });
+      })
+      .catch(err => {
+        const ul = document.getElementById('links');
+        ul.textContent = 'Failed to load links.';
+        console.error(err);
+      });
+  </script>
+</body>
+</html>
